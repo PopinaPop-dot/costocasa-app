@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CostoCasa · Cuánto cuesta construir tu casa, rubro por rubro</title>
+<meta name="description" content="Planilla Excel + app para el celular: calculá cuánto cuesta construir tu casa según tu región, terreno, ambientes y terminaciones, y controlá los gastos de tu obra.">
+<!-- META PIXEL -->
+<!--
+  CostoCasa — Landing v1.3 (Argentina, rioplatense) — 2026-12-01
+  v1.3: las 3 correcciones de Auditoria_v1.2 (primer botón en la primera pantalla, sin las 2 figuras vacías, bonus de una línea + desplegable).
+  Modelada de «Planilha Automática para Todos» (Brasil). Estructura pedida: dolor → enemigo → solución →
+  vehículo mejorado → transformación → por dentro → valor (+ bonus) → CTA.
+
+  ████ MARCADORES A REEMPLAZAR ANTES DE PUBLICAR (buscá los corchetes) ████
+  [LINK-CHECKOUT]   → link del checkout de Impultienda. Aparece 3 veces: CTA 2, 3 y 4 (los del medio van al checkout).
+                      El CTA 1 y la barra fija bajan a #oferta, nunca al checkout.
+  [LINK-TERMINOS] [LINK-PRIVACIDAD] [LINK-REEMBOLSO] → páginas legales de Impultienda.
+  Contacto del pie: novasphere.hub@gmail.com (cargado).
+
+  Imágenes:
+  - Hero: Hero_Resultado.webp (recorte REAL de Captura_02). Provisorio hasta tener cc-notebook.webp.
+  - Por generar: cc-tapa.webp, cc-celular.webp (Prompts_v1.0_CostoCasa_Imagenes_Landing.md).
+    En la v1.3 se sacaron sus 2 <figure> (se veían como recuadros vacíos). Cuando estén las imágenes, se vuelven a sumar.
+  - Carrusel «por dentro»: Captura_01..04 .webp (capturas reales de la app).
+  - Bonus: sin mockup todavía (se muestran con ícono).
+
+  Precio único ARS 24.990, sin precio anterior (decisión de Glo, 01/12).
+  Bonus: los 3 están hechos (Bonus1..3_v1.0.xlsx) y se muestran como «incluidos en tu compra», sin valor en pesos.
+  NO tiene testimonios, contador de usuarios ni temporizador: la oferta es nueva. Se suman cuando haya compradores reales.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.cc{--ink:#14213d;--ink-2:#3d4a66;--muted:#6b7590;--paper:#f7f4ee;--card:#ffffff;--line:#e3ddd1;--brand:#1f4e8c;--brand-soft:#e6eef9;--cta:#e8590c;--cta-dark:#c2470a;--ok:#2b8a3e;--ok-soft:#e6f4ea;--bad:#c92a2a;--bad-soft:#fdecec;--warn-soft:#fff4e0;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.cc *,.cc *::before,.cc *::after{box-sizing:border-box}
+.cc h1,.cc h2,.cc h3{font-family:Archivo,Inter,sans-serif;line-height:1.12;margin:0 0 .5em;letter-spacing:-.015em}
+.cc h2{font-size:clamp(1.55rem,5.6vw,2.3rem);font-weight:900}
+.cc h3{font-size:1.15rem;font-weight:800}
+.cc p{margin:0 0 1em}
+.cc img{max-width:100%;height:auto;display:block}
+.cc .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.cc section{padding:56px 0}
+.cc .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.cc .center{text-align:center}
+.cc .lead{font-size:1.08rem;color:var(--ink-2)}
+.cc .small{font-size:.88rem;color:var(--muted)}
+
+/* Barra superior */
+.cc .topbar{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:9px 12px;letter-spacing:.01em}
+
+/* Botones */
+.cc .btn{display:block;width:100%;max-width:440px;margin:0 auto;text-align:center;background:var(--cta);color:#fff;text-decoration:none;font-family:Archivo,sans-serif;font-weight:900;font-size:1.12rem;letter-spacing:.01em;padding:18px 20px;border-radius:14px;box-shadow:0 6px 0 var(--cta-dark),0 10px 24px rgba(232,89,12,.28);transition:transform .12s ease,box-shadow .12s ease}
+.cc .btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--cta-dark),0 6px 14px rgba(232,89,12,.25)}
+.cc .btn-sub{display:block;text-align:center;font-size:.85rem;color:var(--muted);margin-top:12px}
+
+/* Hero */
+.cc .hero{padding:26px 0 46px;background:linear-gradient(180deg,#fff 0%,var(--paper) 100%);border-bottom:1px solid var(--line)}
+.cc .pre{font-family:Archivo,sans-serif;font-weight:800;color:var(--bad);font-size:1.05rem;margin-bottom:10px}
+.cc .hero h1{font-size:clamp(1.95rem,7.6vw,3.1rem);font-weight:900}
+.cc .hero h1 mark{background:linear-gradient(180deg,transparent 58%,#ffd8a8 58%);color:inherit;padding:0 2px}
+.cc .hero .lead{margin-bottom:18px}
+.cc .checks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:16px 0 0;padding:0;list-style:none;font-size:.88rem;font-weight:600;color:var(--ink-2)}
+.cc .checks li::before{content:"✓ ";color:var(--ok);font-weight:800}
+.cc .disclaimer{font-size:.82rem;color:var(--muted);text-align:center;margin-top:14px}
+
+/* Imágenes con aviso si todavía no están */
+.cc figure{margin:0 0 22px;border-radius:16px;overflow:hidden;background:var(--brand-soft);position:relative}
+.cc figure.noimg{min-height:220px;display:flex;align-items:center;justify-content:center;border:2px dashed #9db4d6}
+.cc figure.noimg img{display:none}
+.cc figure.noimg::after{content:attr(data-label);font-size:.85rem;color:var(--brand);font-weight:600;padding:16px;text-align:center}
+
+/* Dolores */
+.cc .pains{display:grid;gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.cc .pains li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:12px;padding:16px 16px 16px 18px;font-size:1.02rem}
+.cc .pains b{display:block;font-family:Archivo,sans-serif;font-size:1.06rem;margin-bottom:2px}
+
+/* Enemigo */
+.cc .enemy{background:var(--ink);color:#fff}
+.cc .enemy h2{color:#fff}
+.cc .enemy .lead{color:#c9d3e6}
+.cc .enemy-q{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(1.5rem,6.2vw,2.2rem);color:#ffd8a8;margin:8px 0 18px}
+.cc .enemy ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.cc .enemy li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px}
+.cc .enemy li b{color:#ffd8a8}
+.cc .enemy .note{margin-top:22px;font-size:1.05rem;color:#fff}
+
+/* Solución: pasos */
+.cc .steps{display:grid;gap:12px;margin:24px 0;counter-reset:s;padding:0;list-style:none}
+.cc .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 66px;position:relative}
+.cc .steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;font-family:Archivo,sans-serif;font-weight:900;display:flex;align-items:center;justify-content:center}
+.cc .steps b{display:block;font-family:Archivo,sans-serif}
+
+/* Tarjeta de resultado (ejemplo real de la planilla) */
+.cc .result{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(20,33,61,.07);margin:26px 0}
+.cc .result .tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.cc .result .big{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(1.9rem,8vw,2.6rem);color:var(--brand);margin:4px 0 2px}
+.cc .result .meta{font-size:.88rem;color:var(--ink-2);margin-bottom:14px}
+.cc .bars{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.cc .bars li{font-size:.9rem}
+.cc .bars .row{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.cc .bars .bar{height:8px;border-radius:99px;background:#eef1f6;overflow:hidden;margin-top:4px}
+.cc .bars .bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.cc .result .foot{font-size:.8rem;color:var(--muted);margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+
+/* Vehículo mejorado: comparación */
+.cc .cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:22px 0;font-size:.8rem;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cc .cmp th,.cc .cmp td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.cc .cmp th:first-child,.cc .cmp td:first-child{width:34%}
+.cc .bars .row span:last-child{white-space:nowrap}
+.cc .cmp tr:last-child td{border-bottom:0}
+.cc .cmp th{font-family:Archivo,sans-serif;font-size:.85rem;background:#f1ede4}
+.cc .cmp th.us,.cc .cmp td.us{background:var(--brand-soft);font-weight:600}
+.cc .cmp .y{color:var(--ok);font-weight:800}
+.cc .cmp .n{color:var(--bad);font-weight:800}
+.cc .feat{display:grid;gap:14px;margin-top:10px}
+.cc .feat .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cc .feat .card h3{display:flex;gap:10px;align-items:center}
+.cc .feat .ico{font-size:1.4rem}
+.cc .pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:99px;margin:2px 4px 2px 0}
+.cc .pill.ok{background:var(--ok-soft);color:var(--ok)}
+.cc .pill.pend{background:var(--warn-soft);color:#a35a00}
+.cc .pill.bad{background:var(--bad-soft);color:var(--bad)}
+.cc .sources{font-size:.85rem;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+.cc .sources b{color:var(--ink)}
+
+/* Transformación */
+.cc .ba{display:grid;gap:14px;margin-top:20px}
+.cc .ba .col{border-radius:16px;padding:18px;border:1px solid var(--line)}
+.cc .ba .before{background:#fff}
+.cc .ba .after{background:var(--ok-soft);border-color:#b7dfc1}
+.cc .ba h3{font-size:1rem;text-transform:uppercase;letter-spacing:.06em}
+.cc .ba ul{margin:0;padding-left:20px}
+.cc .ba li{margin-bottom:7px}
+
+/* Valor / oferta */
+.cc .offer{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cc details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cc summary{cursor:pointer;list-style:none;padding:15px 44px 15px 16px;font-weight:700;position:relative;font-family:Archivo,sans-serif}
+.cc summary::-webkit-details-marker{display:none}
+.cc summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--brand);font-weight:700}
+.cc details[open] summary::after{content:"–"}
+.cc details .in{padding:0 16px 16px;color:var(--ink-2);font-size:.97rem}
+.cc details .in ul{margin:0;padding-left:20px}
+.cc .pricebox{margin:28px auto 0;max-width:460px;border:3px solid var(--brand);border-radius:20px;padding:24px 20px;text-align:center;background:linear-gradient(180deg,#fff,var(--brand-soft))}
+.cc .pricebox .was{color:var(--muted);font-size:1rem}
+.cc .pricebox .was s{text-decoration-thickness:2px}
+.cc .pricebox .now{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(2.6rem,12vw,3.4rem);color:var(--ink);line-height:1;margin:6px 0}
+.cc .pricebox .save{display:inline-block;background:var(--ok-soft);color:var(--ok);font-weight:800;border-radius:99px;padding:5px 12px;font-size:.92rem;margin-bottom:18px}
+.cc .pricebox .once{font-size:.9rem;color:var(--ink-2);margin-bottom:16px}
+.cc .guarantee{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:30px}
+.cc .seal{flex:0 0 76px;height:76px}
+
+/* FAQ y cierre */
+.cc .final{background:var(--ink);color:#fff;text-align:center}
+.cc .final h2{color:#fff}
+.cc .final .lead{color:#c9d3e6}
+.cc .final ul{list-style:none;padding:0;margin:0 auto 24px;max-width:460px;text-align:left}
+.cc .final li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.cc .final li::before{content:"✓ ";color:#8ce99a;font-weight:800}
+.cc .final .btn-sub{color:#c9d3e6}
+.cc footer{padding:28px 0 110px;font-size:.8rem;color:var(--muted);text-align:center}
+.cc footer a{color:var(--muted)}
+
+/* Barra fija: baja a la oferta, no al checkout */
+.cc .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;justify-content:center;transform:translateY(110%);transition:transform .25s ease;box-shadow:0 -6px 20px rgba(20,33,61,.08)}
+.cc .sticky.show{transform:none}
+.cc .sticky .p{font-family:Archivo,sans-serif;font-weight:900;font-size:1.15rem;white-space:nowrap}
+.cc .sticky .p small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:.7rem;color:var(--muted)}
+.cc .sticky a{background:var(--cta);color:#fff;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:12px;font-size:.98rem;white-space:nowrap}
+
+/* Por dentro: carrusel de capturas reales */
+.cc .inside{padding-bottom:40px}
+.cc .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 18px 16px;margin:20px -18px 0}
+.cc .shots::-webkit-scrollbar{display:none}
+.cc .shot{flex:0 0 74%;max-width:270px;scroll-snap-align:center;margin:0;background:none;border-radius:0;overflow:visible}
+.cc .shot img{border-radius:22px;border:6px solid var(--ink);box-shadow:0 12px 28px rgba(20,33,61,.18);width:100%;height:auto;background:#f4f1ea}
+.cc .shot figcaption{font-size:.92rem;color:var(--ink-2);margin-top:12px;line-height:1.45}
+.cc .shot figcaption b{display:block;font-family:Archivo,sans-serif;color:var(--ink);font-size:1rem;margin-bottom:2px}
+.cc .dots{display:flex;justify-content:center;gap:7px;margin-top:4px}
+.cc .dots i{width:8px;height:8px;border-radius:99px;background:#c9d3e6;transition:width .2s ease,background .2s ease}
+.cc .dots i.on{width:22px;background:var(--brand)}
+/* Marcador visible para completar antes de publicar */
+.cc .todo{background:#ffe066;color:#000;font-weight:800;padding:1px 6px;border-radius:4px}
+/* Bonus (la sección está comentada hasta que existan) */
+.cc .bonus{margin:30px 0 6px}
+.cc .bonus-card{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.cc .bico{flex:0 0 52px;height:52px;border-radius:14px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.cc .devices{display:inline-block;font-size:.82rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:5px 12px;margin:0 0 12px;white-space:nowrap}
+.cc .hero-shot{max-width:300px;margin:20px auto 0;background:none;box-shadow:0 14px 34px rgba(20,33,61,.18)}
+.cc .hero-shot.noimg{background:var(--brand-soft)}
+.cc .pricebox .anchor{font-size:.9rem;font-weight:600;color:var(--ok);margin:4px 0 10px}
+.cc .bonus-card h3{font-size:1.02rem;margin:2px 0 6px}
+.cc .bonus-card p{font-size:.92rem;margin:0 0 6px;color:var(--ink-2)}
+.cc .bn{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--cta)}
+.cc .bv b{color:var(--ok)}
+.cc .bonus-total{text-align:center;font-weight:600}
+.cc .bonus-card details{background:none;border:0;border-radius:0;margin:2px 0 6px}
+.cc .bonus-card summary{padding:4px 28px 4px 0;font-family:Inter,sans-serif;font-weight:600;font-size:.88rem;color:var(--brand)}
+.cc .bonus-card summary::after{right:4px;font-size:1.15rem}
+.cc .bonus-card details .in{padding:4px 0 0;font-size:.9rem}
+@media (min-width:720px){.cc .shots{justify-content:center;margin:20px 0 0;padding:6px 0 16px}.cc .shot{flex-basis:23%}.cc .dots,.cc .inside .small{display:none}}
+@media (min-width:520px){.cc .cmp{font-size:.9rem}.cc .cmp th,.cc .cmp td{padding:11px 10px}}
+@media (min-width:720px){
+  .cc .feat{grid-template-columns:1fr 1fr}
+  .cc .ba{grid-template-columns:1fr 1fr}
+  .cc section{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){.cc *{transition:none!important}}
+</style>
+</head>
+<body style="margin:0">
+<div class="cc">
+
+<!-- BARRA SUPERIOR — sin temporizador: la urgencia solo va si es real -->
+<div class="topbar">Pago único · Acceso inmediato · 10 días de garantía</div>
+
+<!-- ═════════ HERO / PROMESA ═════════ -->
+<header class="hero">
+  <div class="wrap center">
+    <p class="pre">¿Y si el presupuesto que te pasaron está mal?</p>
+    <h1>Calculá en 4 pasos cuánto cuesta construir tu casa, con el detalle de <mark>20 rubros</mark>, antes de firmar nada</h1>
+    <p class="devices">💻 Funciona en la PC (Excel) y en el celular (app)</p>
+    <p class="lead">Cargás región, terreno, ambientes y terminaciones, y el costo sale solo, con valores por m² de fuentes públicas y con fecha. Aunque no sepas nada de construcción.</p>
+    <!-- CTA 1: baja a la oferta. NUNCA al checkout.
+         v1.3: va arriba de la imagen para que entre en la primera pantalla (con la imagen arriba caía a ~790 px). -->
+    <a class="btn" href="#oferta">QUIERO SABER CUÁNTO CUESTA MI CASA</a>
+    <ul class="checks"><li>Acceso inmediato por email</li><li>Pago único</li><li>Garantía de 10 días</li></ul>
+    <!-- Hero provisorio: recorte REAL de la pantalla de resultado de la app. Cambiar por cc-notebook.webp cuando esté el mockup. -->
+    <figure class="hero-shot" data-label="Imagen: resultado de la app (Hero_Resultado.webp)">
+      <img src="https://popinapop-dot.github.io/costocasa-app/Hero_Resultado.webp" alt="Pantalla de resultado de la app: costo estimado de construcción $170.891.255, 74,8 m² cubiertos, $2,3 M por m² y 25% del terreno" width="640" height="455" fetchpriority="high" onerror="this.parentNode.classList.add('noimg')">
+    </figure>
+    <p class="disclaimer">Valores de referencia, no reemplaza el presupuesto de un profesional.</p>
+  </div>
+</header>
+
+<!-- ═════════ 1. DOLOR ═════════ -->
+<section>
+  <div class="wrap">
+    <span class="kicker">¿Te pasa alguna de estas?</span>
+    <h2>Querés construir y el número no te cierra</h2>
+    <ul class="pains">
+      <li><b>Te pasaron un presupuesto y es un solo número.</b> Sin detalle, sin desglose. No sabés si está bien o si te están cobrando de más.</li>
+      <li><b>Pediste tres presupuestos y no hay forma de compararlos.</b> Uno incluye las aberturas, otro no. Uno pone la mano de obra aparte. Son tres números que no hablan de lo mismo.</li>
+      <li><b>Leés en el diario «el m² está a tantos millones»</b> y no tenés idea de cuánto da eso para tu casa, con tus ambientes y en tu zona.</li>
+      <li><b>No sabés si te alcanza</b> y te da miedo pagar un plano para descubrir después que la casa no entra en tu bolsillo.</li>
+      <li><b>Ya arrancaste y perdiste la cuenta.</b> Corralón, albañil, electricista, sanitarista… No sabés cuánto le pagaste a cada uno ni cuánto le debés.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ 2. ENEMIGO ═════════ -->
+<section class="enemy">
+  <div class="wrap">
+    <span class="kicker" style="background:rgba(255,255,255,.1);color:#ffd8a8">No es culpa tuya</span>
+    <h2>El problema es construir con un número que no podés revisar</h2>
+    <p class="enemy-q">«¿Y si ese número está mal?»</p>
+    <p class="lead">Es la pregunta que se hace casi todo el que va a construir. Y casi nadie tiene cómo contestarla, porque lo que hay a mano no alcanza:</p>
+    <ul>
+      <li><b>El presupuesto «a ojo».</b> Te dan un total y lo tenés que creer. No ves en qué se va cada peso.</li>
+      <li><b>El m² de una nota.</b> Es un promedio de una «vivienda tipo» que no es la tuya, y muchas veces no dice qué incluye y qué no.</li>
+      <li><b>La planilla que armaste vos.</b> Te faltan rubros, no sabés de dónde sacar los valores y la abandonás a la semana.</li>
+      <li><b>Las anotaciones sueltas en la obra.</b> Un ticket en el bolsillo, un audio, un papel en la camioneta. A fin de mes no cierra nada.</li>
+    </ul>
+    <p class="note">No necesitás ser arquitecto para hacerte una idea seria. Necesitás una referencia que puedas revisar <b>rubro por rubro</b>.</p>
+  </div>
+</section>
+
+<!-- ═════════ 3. SOLUCIÓN ═════════ -->
+<section>
+  <div class="wrap">
+    <span class="kicker">Así funciona</span>
+    <h2>4 pasos y tenés el costo estimado de tu casa</h2>
+    <p class="lead">Completás solo lo que sabés. Las cuentas las hace la planilla.</p>
+    <ol class="steps">
+      <li><b>Elegí tu región</b>Se carga el valor por m² de esa zona, con su fuente y su mes.</li>
+      <li><b>Cargá el terreno</b>Ancho y largo. Ves qué parte del lote ocupa la casa.</li>
+      <li><b>Poné tus ambientes</b>Dormitorios, baños, cocina, living-comedor, lavadero, galería o quincho, cochera. Cuántos y de cuántos m².</li>
+      <li><b>Ajustá las terminaciones</b>Si vas a usar materiales de más calidad (o más económicos), subís o bajás el porcentaje.</li>
+    </ol>
+
+    <!-- Ejemplo REAL: es el ejemplo que viene cargado en la planilla v0.3 (PBA, 2 dormitorios). -->
+    <div class="result" aria-label="Ejemplo de resultado">
+      <span class="tag">Ejemplo cargado en la planilla · casa de 2 dormitorios · Provincia de Buenos Aires</span>
+      <div class="big">$ 170.891.255</div>
+      <div class="meta">74,75 m² cubiertos · $ 2.286.171 por m² (APYMECO, julio 2026)</div>
+      <ul class="bars">
+        <li><div class="row"><span>Revoques</span><span>$ 32.486.427</span></div><div class="bar"><i style="width:100%"></i></div></li>
+        <li><div class="row"><span>Aberturas</span><span>$ 22.591.824</span></div><div class="bar"><i style="width:70%"></i></div></li>
+        <li><div class="row"><span>Cubiertas</span><span>$ 18.832.216</span></div><div class="bar"><i style="width:58%"></i></div></li>
+        <li><div class="row"><span>Mampostería de elevación</span><span>$ 17.909.403</span></div><div class="bar"><i style="width:55%"></i></div></li>
+        <li><div class="row"><span>Instalación sanitaria</span><span>$ 15.619.461</span></div><div class="bar"><i style="width:48%"></i></div></li>
+        <li class="small">+ 15 rubros más: cimientos, contrapisos, pisos, pinturas, gas, electricidad…</li>
+      </ul>
+      <p class="foot">No incluye terreno, honorarios, permisos ni muebles. Valores de referencia, no reemplaza el presupuesto de un profesional.</p>
+    </div>
+
+    <!-- CTA 2 → checkout -->
+    <a class="btn" href="/checkout">QUIERO CALCULAR MI CASA</a>
+    <span class="btn-sub">$ 24.990 · pago único · acceso inmediato</span>
+  </div>
+</section>
+
+<!-- ═════════ 4. VEHÍCULO MEJORADO ═════════ -->
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kicker">No es otra planilla más</span>
+    <h2>Calcula lo que va a costar… y te acompaña mientras construís</h2>
+    <p class="lead">La mayoría de las planillas te dan un número y ahí terminan. CostoCasa sigue con vos en la obra.</p>
+
+    <table class="cmp">
+      <thead><tr><th></th><th>Presupuesto a ojo</th><th>Planilla común</th><th class="us">CostoCasa</th></tr></thead>
+      <tbody>
+        <tr><td>Detalle por rubro</td><td class="n">✗</td><td>A veces</td><td class="us"><span class="y">✓</span> 20 rubros</td></tr>
+        <tr><td>Valor m² con fuente y fecha</td><td class="n">✗</td><td class="n">✗</td><td class="us"><span class="y">✓</span></td></tr>
+        <tr><td>App en el celular para la obra</td><td class="n">✗</td><td class="n">✗</td><td class="us"><span class="y">✓</span></td></tr>
+        <tr><td>Pagado y pendiente por proveedor</td><td class="n">✗</td><td class="n">✗</td><td class="us"><span class="y">✓</span></td></tr>
+        <tr><td>Estimado contra gastado</td><td class="n">✗</td><td class="n">✗</td><td class="us"><span class="y">✓</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="feat">
+      <div class="card">
+        <h3><span class="ico">📱</span> La app en tu celular, en la obra</h3>
+        <p>Abrís la app en el teléfono, cargás el gasto en el momento (fecha, proveedor, rubro, monto) y listo. Sin volver a casa a pasar tickets a la compu.</p>
+        <!-- v1.3: acá iba la <figure> de cc-celular.webp. Se sacó hasta tener la imagen (la app ya se ve en el hero y en el carrusel). -->
+      </div>
+      <div class="card">
+        <h3><span class="ico">🧾</span> A quién le pagaste y a quién le debés</h3>
+        <p>Cada proveedor con su total, lo pagado y lo pendiente. Marcás cada gasto como <span class="pill ok">Pagado</span> o <span class="pill pend">Pendiente</span> y la cuenta se hace sola.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">📊</span> Estimado contra gastado, rubro por rubro</h3>
+        <p>Ves cuánto estimaste para cada rubro, cuánto llevás gastado y cuánto te queda. Si un rubro se pasa, aparece en <span class="pill bad">rojo</span>: te enterás a tiempo, no al final.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">🔎</span> Valores que podés chequear</h3>
+        <p>Cada valor por m² dice de dónde sale y de qué mes es. No es un número inventado: es una referencia pública que podés verificar.</p>
+      </div>
+    </div>
+
+    <div class="sources">
+      <b>Las 9 referencias que trae hoy:</b> Provincia de Buenos Aires (APYMECO) · CABA (Instituto de Estadística y Censos de la Ciudad) · Córdoba (Dirección de Estadística y Censos) · Gran Santa Fe y Gran Rosario (IPEC Santa Fe) · Venado Tuerto (UTN FRVT) · Mendoza económica y calidad media (Centro de Ingenieros de Mendoza) · Neuquén (Colegio de Arquitectos de Neuquén). Reparto por rubro: UTN Facultad Regional Venado Tuerto.
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 5. TRANSFORMACIÓN ═════════ -->
+<section>
+  <div class="wrap">
+    <span class="kicker">Lo que cambia</span>
+    <h2>De «no sé si me están cobrando bien» a saber qué preguntar</h2>
+    <div class="ba">
+      <div class="col before">
+        <h3>Antes</h3>
+        <ul>
+          <li>Un número que tenés que creer.</li>
+          <li>Presupuestos que no se pueden comparar.</li>
+          <li>Miedo a pagar un plano que después no te alcanza.</li>
+          <li>Tickets sueltos y deudas que no sabés cuánto suman.</li>
+        </ul>
+      </div>
+      <div class="col after">
+        <h3>Después</h3>
+        <ul>
+          <li>Sabés más o menos cuánto cuesta tu casa antes de hablar con nadie.</li>
+          <li>Comparás cada presupuesto rubro por rubro y ves dónde está la diferencia.</li>
+          <li>Probás versiones (un dormitorio más, otra terminación) y ves qué cambia.</li>
+          <li>Llevás la obra al día desde el celular: pagado, pendiente y lo que te queda por rubro.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ POR DENTRO: capturas reales de la app ═════════ -->
+<section class="inside">
+  <div class="wrap">
+    <div class="center"><span class="kicker">Capturas reales de la app</span>
+    <h2>Mirá cómo funciona por dentro</h2>
+    <p class="lead">Esto es lo que vas a tener en tu celular. Sin mockups: la app tal cual es.</p></div>
+    <div class="shots" id="ccShots" tabindex="0" aria-label="Capturas de la app CostoCasa. Deslizá para ver más.">
+      <figure class="shot">
+        <img src="https://popinapop-dot.github.io/costocasa-app/Captura_01_Calcular.webp" alt="Pantalla Calcular: región Provincia de Buenos Aires con su valor por m², fuente APYMECO y mes, terreno y ambientes" width="600" height="1298" loading="lazy" decoding="async">
+        <figcaption><b>1 · Cargás tu casa</b>Elegís la región y ves el valor por m² con su fuente y su mes. Después, el terreno y los ambientes.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="https://popinapop-dot.github.io/costocasa-app/Captura_02_Resultado.webp" alt="Pantalla de resultado: costo estimado de construcción, m² cubiertos, valor por m² y porcentaje del terreno" width="600" height="1298" loading="lazy" decoding="async">
+        <figcaption><b>2 · Ves el resultado</b>Costo estimado, metros cubiertos y qué parte del terreno ocupa. Ajustás muros y terminaciones con una barra.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="https://popinapop-dot.github.io/costocasa-app/Captura_03_Rubros.webp" alt="Detalle En qué se va la plata: monto de cada rubro, de trabajos preliminares a solados" width="600" height="1298" loading="lazy" decoding="async">
+        <figcaption><b>3 · En qué se va la plata</b>El monto de cada uno de los 20 rubros, para comparar con el presupuesto que te pasaron.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="https://popinapop-dot.github.io/costocasa-app/Captura_04_Gastos.webp" alt="Pantalla Mis gastos: carga de un gasto, resumen de gastado y pendiente, y deuda por proveedor" width="600" height="1298" loading="lazy" decoding="async">
+        <figcaption><b>4 · Controlás tus gastos</b>Cargás cada pago en la obra y ves cuánto llevás, cuánto debés y a quién. <i>Proveedores de ejemplo.</i></figcaption>
+      </figure>
+    </div>
+    <div class="dots" id="ccDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="small center" style="margin:6px 0 0">Deslizá para ver las 4 pantallas →</p>
+  </div>
+</section>
+
+<!-- ═════════ 6. VALOR / OFERTA ═════════ -->
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <div class="center"><span class="kicker">Todo lo que te llevás</span>
+    <h2>CostoCasa completo</h2></div>
+    <!-- v1.3: acá iba la <figure> de cc-tapa.webp. Se sacó hasta tener la imagen. -->
+
+    <details open><summary>📗 Planilla Excel «Cuánto cuesta construir tu casa»</summary>
+      <div class="in"><ul>
+        <li>Armá tu casa en 4 pasos: región, terreno, ambientes y terminaciones.</li>
+        <li>Resultado: superficie cubierta, costo estimado y reparto en 20 rubros.</li>
+        <li>Fórmulas protegidas: no se rompen por error.</li>
+      </ul></div></details>
+    <details><summary>📱 App para el celular</summary>
+      <div class="in"><ul>
+        <li>El mismo cálculo, en el teléfono.</li>
+        <li>Carga de gastos en la obra, en el momento.</li>
+        <li>Copia de seguridad y exportación de tus gastos a Excel.</li>
+      </ul></div></details>
+    <details><summary>🧾 Control de gastos por proveedor</summary>
+      <div class="in"><ul>
+        <li>Cada compra o pago con fecha, proveedor, rubro, concepto y estado.</li>
+        <li>Por proveedor: total, pagado y pendiente.</li>
+      </ul></div></details>
+    <details><summary>📊 Presupuestado contra gastado por rubro</summary>
+      <div class="in"><ul>
+        <li>Cuánto estimaste, cuánto gastaste y cuánto te queda en cada rubro.</li>
+        <li>Alerta en rojo cuando un rubro se pasa.</li>
+      </ul></div></details>
+    <details><summary>🔎 Tabla de valores por m² con fuente y fecha</summary>
+      <div class="in"><p style="margin:0">9 referencias regionales de fuentes públicas, cada una con su mes y qué incluye.</p></div></details>
+
+    <!-- BONUS — activos desde la v1.2. v1.3: una línea por bonus y el detalle en un desplegable «Ver qué trae». Cada texto describe solo lo que trae el archivo:
+         Bonus1_Comparar3Presupuestos_v1.0.xlsx · Bonus2_LoQueElM2NoIncluye_v1.0.xlsx · Bonus3_PagosPorAvance_v1.0.xlsx.
+         Sin valor en pesos (decisión de Glo). Sin mockup todavía: se muestran con ícono. -->
+    <div class="bonus">
+      <div class="center"><span class="kicker">Incluidos en tu compra</span>
+      <h2>+ 3 bonus para usar en tu obra</h2></div>
+      <div class="bonus-card">
+        <span class="bico" aria-hidden="true">⚖️</span>
+        <div><span class="bn">Bonus 1 · Planilla Excel</span>
+        <h3>Comparar 3 presupuestos rubro por rubro</h3>
+        <p>Cargás los 3 presupuestos en los mismos 20 rubros y te marca en rojo dónde la diferencia pasa el 30 %. Más 10 preguntas para hacerle a cada constructor.</p>
+        <details><summary>Ver qué trae</summary>
+          <div class="in"><p>Cargás lo que te cotizó cada constructor en los mismos 20 rubros. La planilla te muestra el más barato, el más caro y la diferencia, y marca en rojo los rubros donde el más caro supera en más de 30 % al más barato.</p>
+          <p style="margin:0">Las 10 preguntas: si incluye materiales, mano de obra, IVA, escombros y fletes, el plazo, la forma de pago, cómo ajusta el precio, si da garantía por escrito y si está todo firmado.</p></div></details>
+        <p class="bv"><b>Incluido en tu compra</b></p></div>
+      </div>
+      <div class="bonus-card">
+        <span class="bico" aria-hidden="true">🧾</span>
+        <div><span class="bn">Bonus 2 · Planilla Excel</span>
+        <h3>Lo que el m² no incluye</h3>
+        <p>Los 16 gastos que van aparte del m² (terreno, honorarios, permisos, conexiones y más), con el total de los que te tocan.</p>
+        <details><summary>Ver qué trae</summary>
+          <div class="in"><p>Cada gasto explicado: terreno y escritura, honorarios de proyecto y de dirección de obra, permisos municipales, estudio de suelo, conexiones de agua, luz, gas y cloacas, cerco, seguro de obra, muebles de cocina y placares, luminarias, mudanza e imprevistos.</p>
+          <p style="margin:0">Marcás cuáles te tocan, ponés lo que te cotizaron y te suma el total. Si le agregás el costo de obra que te dio CostoCasa, ves lo que te cuesta todo.</p></div></details>
+        <p class="bv"><b>Incluido en tu compra</b></p></div>
+      </div>
+      <div class="bonus-card">
+        <span class="bico" aria-hidden="true">🧱</span>
+        <div><span class="bn">Bonus 3 · Planilla Excel</span>
+        <h3>Pagos al albañil por avance de obra</h3>
+        <p>Cargás lo pactado y el % de avance de cada etapa, y te dice cuánto corresponde pagar hoy. Si adelantaste plata, te lo marca en rojo.</p>
+        <details><summary>Ver qué trae</summary>
+          <div class="in"><p style="margin:0">15 etapas, de los trabajos preliminares a la limpieza final. Para cada una ves cuánto corresponde pagar hasta hoy, cuánto ya pagaste y cuánto te falta. Si le pagaste más de lo que está hecho en una etapa, te lo marca en rojo.</p></div></details>
+        <p class="bv"><b>Incluido en tu compra</b></p></div>
+      </div>
+    </div>
+
+    <!-- MULTI-CURRENCY: Argentina, precio en pesos. Revisar que el checkout de Impultienda muestre el mismo precio. -->
+    <div class="pricebox">
+      <!-- Precio único, sin precio anterior tachado -->
+      <div class="was">Todo CostoCasa, por un único pago de</div>
+      <div class="now">$ 24.990</div>
+      <div class="anchor">Es menos del 0,02 % de lo que cuesta la casa del ejemplo ($ 170,9 millones).</div>
+      <div class="once">Sin suscripción ni cuotas mensuales. Incluye los 3 bonus. Acceso inmediato por email.</div>
+      <!-- CTA 3 → checkout -->
+      <a class="btn" href="/checkout">QUIERO MI CALCULADORA DE OBRA</a>
+      <span class="btn-sub">🔒 Pago seguro · ✅ Acceso inmediato · 🛡️ 10 días de garantía</span>
+    </div>
+
+    <div class="guarantee">
+      <svg class="seal" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#e6f4ea" stroke="#2b8a3e" stroke-width="3"/><circle cx="40" cy="40" r="29" fill="none" stroke="#2b8a3e" stroke-width="1.5" stroke-dasharray="3 3"/><text x="40" y="42" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="24" fill="#2b8a3e">10</text><text x="40" y="56" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="9" fill="#2b8a3e">DÍAS</text></svg>
+      <div>
+        <h3>Garantía de 10 días</h3>
+        <p style="margin:0">Usalo con tu casa. Si dentro de los 10 días sentís que no te sirve, escribinos al email de la compra y te devolvemos el 100% de lo que pagaste. Sin vueltas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (resuelve objeciones antes del CTA final) -->
+<section>
+  <div class="wrap">
+    <h2 class="center">Preguntas frecuentes</h2>
+    <!-- FAQ: 7 preguntas. Unidas: «no sé de construcción» + «no tengo plano»; «¿es un presupuesto?» + «¿de dónde salen los valores?».
+         «¿Se pierden mis gastos…?» quedó reemplazada por «¿Se me pueden borrar los datos?». -->
+    <details><summary>No sé nada de construcción y todavía no tengo plano. ¿Me sirve?</summary>
+      <div class="in">Sí. Solo completás lo que sabés: tu zona, el tamaño del terreno, los ambientes que querés y qué tan buenas querés las terminaciones. Las celdas para completar están marcadas en amarillo; el resto se calcula solo. Y sin plano es el mejor momento: probás distintas versiones de la casa y ves si entra en tu presupuesto antes de pagar un proyecto. Cuando tengas el plano, ajustás las medidas.</div></details>
+    <details><summary>¿Es un presupuesto de obra? ¿De dónde salen los valores?</summary>
+      <div class="in">No es un presupuesto de obra: son valores de referencia, no reemplaza el presupuesto de un profesional. Sirve para hacerte una idea seria, comparar presupuestos rubro por rubro y hablar con el constructor sabiendo qué preguntar. No incluye terreno, honorarios, permisos ni muebles. Los valores salen de fuentes públicas (APYMECO, institutos de estadística, la UTN, colegios de arquitectos y centros de ingenieros), y cada uno dice su fuente y su mes. Cada fuente mide distinto: usalos como referencia de tu zona, no para comparar provincias entre sí.</div></details>
+    <details><summary>Mi provincia no está. ¿Qué hago?</summary>
+      <div class="in">Hoy trae 9 referencias: Provincia de Buenos Aires, CABA, Córdoba, Gran Santa Fe, Gran Rosario, Venado Tuerto, Mendoza (dos niveles) y Neuquén. Si tu zona no está, usá la más parecida y ajustá con el porcentaje de terminaciones.</div></details>
+    <details><summary>¿Funciona en la PC y en el celular?</summary>
+      <div class="in">Sí. La planilla es un Excel para usar en la PC, y la app es para el celular: se abre con un link y la podés agregar a la pantalla de inicio, como cualquier app.</div></details>
+    <details><summary>¿Cómo lo recibo?</summary>
+      <div class="in">Apenas se aprueba el pago te llega un email con el acceso a la planilla, la app y los 3 bonus.</div></details>
+    <details><summary>¿Se me pueden borrar los datos?</summary>
+      <div class="in">Lo que cargás en la app se guarda en tu celular. La app trae un botón de copia de seguridad para que no pierdas nada si cambiás de celular o borrás el navegador. La planilla conviene guardarla en Drive u OneDrive.</div></details>
+    <details><summary>¿Y si no me sirve?</summary>
+      <div class="in">Tenés 10 días de garantía. Escribinos al email de la compra y te devolvemos el 100%.</div></details>
+  </div>
+</section>
+
+<!-- ═════════ 7. CTA FINAL ═════════ -->
+<section class="final">
+  <div class="wrap">
+    <h2>Antes de firmar, sabé cuánto cuesta tu casa</h2>
+    <p class="lead">Un pago único de $ 24.990 para revisar una obra de millones, rubro por rubro.</p>
+    <ul>
+      <li>Planilla Excel con 20 rubros</li>
+      <li>App para el celular</li>
+      <li>Control de gastos por proveedor</li>
+      <li>Estimado contra gastado por rubro</li>
+      <li>Valores por m² con fuente y fecha</li>
+      <li>+ 3 bonus: comparar presupuestos, lo que el m² no incluye y pagos por avance</li>
+    </ul>
+    <!-- CTA 4 → checkout -->
+    <a class="btn" href="/checkout">QUIERO ACCEDER AHORA POR $ 24.990</a>
+    <span class="btn-sub">Pago único · Acceso inmediato · Garantía de 10 días</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Valores de referencia, no reemplaza el presupuesto de un profesional. Los costos de construcción cambian mes a mes y dependen de cada obra.</p>
+    <p>
+      <a href="#terminos">Términos y condiciones</a> · <a href="#privacidad">Privacidad</a> · <a href="#reembolso">Política de reembolso</a> · Contacto: <a href="mailto:novasphere.hub@gmail.com">novasphere.hub@gmail.com</a>
+    </p>
+    <p>Este sitio no forma parte de Facebook ni de Meta Platforms, Inc.</p>
+    <p>© 2026 CostoCasa</p>
+  </div>
+
+  <div style="max-width:720px;margin:18px auto 0;text-align:left">
+  <details id="terminos"><summary>Términos y condiciones</summary><p>CostoCasa es un producto digital: una planilla de Excel, una app web para el celular, 3 planillas de regalo y una guía en PDF. Se paga una sola vez y el acceso llega por email apenas se acredita el pago. Los valores del metro cuadrado y de cada rubro son de referencia, con su fuente y su mes, y sirven para estimar y comparar. No reemplazan el presupuesto ni el cómputo de un profesional matriculado. El uso es personal: no está permitido revender ni redistribuir los archivos.</p></details>
+  <details id="privacidad"><summary>Privacidad</summary><p>Usamos tu email y tu teléfono solo para entregarte el producto y responder tus consultas. No los vendemos ni los compartimos con terceros, salvo con la plataforma de cobro (Mercado Pago) y la de la tienda (Impultienda), que los necesitan para procesar la compra. Lo que cargás en la app queda guardado en tu propio celular: no lo recibimos. Para pedir que borremos tus datos, escribinos a novasphere.hub@gmail.com.</p></details>
+  <details id="reembolso"><summary>Política de reembolso y botón de arrepentimiento</summary><p>Tenés 10 días corridos desde la compra para arrepentirte, sin dar explicaciones. Escribinos a <a href="mailto:novasphere.hub@gmail.com?subject=Arrepentimiento%20compra%20CostoCasa">novasphere.hub@gmail.com</a> con el email de la compra y te devolvemos el 100% por el mismo medio de pago.</p><p><a href="mailto:novasphere.hub@gmail.com?subject=Bot%C3%B3n%20de%20arrepentimiento%20-%20CostoCasa">Botón de arrepentimiento</a></p></details>
+  </div>
+</footer>
+
+<!-- Barra fija: aparece después del hero y baja a la oferta (no inicia checkout) -->
+<div class="sticky" id="ccSticky" aria-hidden="true">
+  <div class="p">$ 24.990<small>pago único</small></div>
+  <a href="#oferta">Ver qué incluye</a>
+</div>
+
+</div>
+<script>
+(function(){
+  var s=document.getElementById('ccSticky'),h=document.querySelector('.cc .hero'),o=document.getElementById('oferta');
+  if(!s||!h||!('IntersectionObserver' in window))return;
+  var pastHero=false,inOffer=false;
+  function upd(){var on=pastHero&&!inOffer;s.classList.toggle('show',on);s.setAttribute('aria-hidden',on?'false':'true')}
+  new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting;upd()}).observe(h);
+  if(o)new IntersectionObserver(function(e){inOffer=e[0].isIntersecting;upd()},{threshold:.15}).observe(o);
+  var sh=document.getElementById('ccShots'),dots=document.querySelectorAll('#ccDots i');
+  if(sh&&dots.length)sh.addEventListener('scroll',function(){
+    var k=Math.round(sh.scrollLeft/(sh.scrollWidth-sh.clientWidth||1)*(dots.length-1));
+    dots.forEach(function(d,i){d.classList.toggle('on',i===k)});
+  },{passive:true});
+  document.querySelectorAll('.cc a[href^="#"]').forEach(function(a){
+    var id=a.getAttribute('href').slice(1),t=document.getElementById(id);
+    if(t)a.addEventListener('click',function(ev){ev.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})});
+  });
+})();
+</script>
+</body>
+</html>
