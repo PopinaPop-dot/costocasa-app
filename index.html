@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CostoCasa">
+<title>¿Cuánto cuesta construir tu casa?</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1d2330;--mut:#6b7280;--acc:#c8562b;--acc2:#1f3864;--line:#e7e1d8;--ok:#2f7d4f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 120px}
+header{padding:18px 4px 6px}
+h1{font-size:26px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:15px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.step{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 6px}
+select,input[type=number]{width:100%;font-size:17px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.src{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.4}
+.src a{color:var(--acc2)}
+.amb{display:grid;grid-template-columns:1fr auto 74px;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.amb:first-of-type{border-top:0}
+.amb .n{font-size:15px}
+.amb .n small{display:block;color:var(--mut);font-size:12px}
+.stp{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stp button{width:36px;height:38px;border:0;background:#f2ede6;font-size:20px;color:var(--ink)}
+.stp span{min-width:28px;text-align:center;font-weight:700}
+.amb input{padding:9px 6px;font-size:15px;text-align:center}
+.rng{width:100%;accent-color:var(--acc)}
+.rv{float:right;font-weight:700;color:var(--ink)}
+.total{background:var(--acc2);color:#fff;border:0}
+.total .step{color:#f3c9b5}
+.big{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:4px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.kpi{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:16px}
+.kpi span{font-size:11px;opacity:.8}
+.warn{font-size:12px;opacity:.85;margin-top:12px;line-height:1.4}
+.rub{margin-top:6px}
+.rb{padding:8px 0;border-top:1px solid var(--line)}
+.rb:first-child{border-top:0}
+.rb .t{display:flex;justify-content:space-between;font-size:14px}
+.rb .t b{font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#f0ebe3;border-radius:6px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(29,35,48,.96);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(6px)}
+.sticky .l{font-size:12px;opacity:.8}
+.sticky .v{font-size:20px;font-weight:800}
+.sticky a{background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:12px;font-size:14px}
+footer{color:var(--mut);font-size:12px;line-height:1.5;margin-top:18px}
+.tabs{display:flex;gap:8px;margin-top:14px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tabs button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:700;color:var(--ink)}
+.tabs button.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.hide{display:none}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:16px;font-weight:700;margin-top:12px}
+.btn2{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;color:var(--ink)}
+.gl{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px}
+.gl:first-child{border-top:0}
+.gl .a{font-weight:700}
+.gl small{color:var(--mut)}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px}
+.tag.pa{background:#e3f1e8;color:var(--ok)} .tag.pe{background:#fbe9e2;color:var(--acc)}
+.del{border:0;background:none;color:var(--mut);font-size:13px;text-decoration:underline;padding:0}
+.save{font-size:12px;color:var(--ok);margin-top:6px}
+.save.bad{color:#c00000}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.undo{background:#1d2330;color:#fff;border-radius:12px;padding:10px 12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.undo button{background:none;border:0;color:#f3c9b5;font-weight:700;font-size:14px}
+textarea,input[type=text],input[type=date]{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit}
+.neg{color:#c00000;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>¿Cuánto cuesta construir tu casa?</h1>
+  <p class="sub">Cargá tu región, tu terreno y tus ambientes. El número sale solo, con valores de referencia con fuente y fecha.</p>
+</header>
+<nav class="tabs"><button id="t1" class="on">Calcular</button><button id="t2">Mis gastos</button></nav>
+<div id="v1">
+
+<section class="card">
+  <div class="step">Paso 1</div>
+  <h2>Tu región</h2>
+  <select id="region"></select>
+  <div class="src" id="srcinfo"></div>
+</section>
+
+<section class="card">
+  <div class="step">Paso 2</div>
+  <h2>Tu terreno</h2>
+  <div class="row2">
+    <div><label for="ancho">Ancho (m)</label><input id="ancho" type="number" inputmode="decimal" min="0" step="0.5" value="10"></div>
+    <div><label for="largo">Largo (m)</label><input id="largo" type="number" inputmode="decimal" min="0" step="0.5" value="30"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="step">Paso 3</div>
+  <h2>Tus ambientes</h2>
+  <div id="ambs"></div>
+  <div class="src">La medida de cada ambiente es una sugerencia: cambiala por la de tu plano.</div>
+</section>
+
+<section class="card">
+  <div class="step">Paso 4</div>
+  <h2>Ajustes</h2>
+  <label>Muros y pasillos <span class="rv" id="murosv"></span></label>
+  <input class="rng" id="muros" type="range" min="5" max="30" step="1" value="15">
+  <label>Terminaciones <span class="rv" id="termv"></span></label>
+  <input class="rng" id="term" type="range" min="-30" max="60" step="5" value="0">
+  <div class="src">0% = la terminación de la vivienda tipo que mide la fuente. Subilo si vas a usar materiales de mayor calidad.</div>
+</section>
+
+<section class="card total" id="res">
+  <div class="step">Resultado</div>
+  <div style="font-size:14px;opacity:.85">Costo estimado de construcción</div>
+  <div class="big" id="tot">$0</div>
+  <div class="kpis">
+    <div class="kpi"><b id="m2">0 m²</b><span>cubiertos</span></div>
+    <div class="kpi"><b id="vm2">$0</b><span>por m²</span></div>
+    <div class="kpi"><b id="ocu">0%</b><span>del terreno</span></div>
+  </div>
+  <div class="warn">No incluye terreno, honorarios, permisos ni muebles. Es una referencia para saber si el presupuesto que te pasan es razonable, no un presupuesto de obra.</div>
+</section>
+
+<section class="card">
+  <div class="step">Detalle</div>
+  <h2>En qué se va la plata</h2>
+  <div class="rub" id="rubs"></div>
+  <div class="src">Distribución por rubro: UTN Facultad Regional Venado Tuerto, junio 2026.</div>
+</section>
+
+</div>
+<div id="v2" class="hide">
+<section class="card">
+  <div class="step">Cargar</div>
+  <h2>Nuevo gasto</h2>
+  <div class="row2">
+    <div><label for="gf">Fecha</label><input id="gf" type="date"></div>
+    <div><label for="gm">Monto ($)</label><input id="gm" type="number" inputmode="decimal" min="0" step="1" placeholder="350000"></div>
+  </div>
+  <label for="gp">Proveedor</label><input id="gp" type="text" list="provs" placeholder="Ej.: Corralón San Martín" autocomplete="off"><datalist id="provs"></datalist>
+  <label for="gr">Rubro</label><select id="gr"></select>
+  <label for="gc">Concepto</label><input id="gc" type="text" placeholder="Ej.: 20 bolsas de cemento">
+  <label for="ge">Estado</label><select id="ge"><option>Pendiente</option><option>Pagado</option></select>
+  <button class="btn" id="gadd">Guardar gasto</button>
+  <div class="save" id="gsave"></div>
+  <div id="undo"></div>
+</section>
+<section class="card">
+  <div class="step">Resumen</div>
+  <h2>Cómo vas</h2>
+  <div class="kpis" style="grid-template-columns:1fr 1fr">
+    <div class="kpi" style="background:#f2ede6"><b id="ggast">$0</b><span>gastado</span></div>
+    <div class="kpi" style="background:#f2ede6"><b id="gpend">$0</b><span>pendiente de pago</span></div>
+  </div>
+  <div class="src" id="gvs"></div>
+</section>
+<section class="card">
+  <div class="step">Por proveedor</div>
+  <h2>A quién le pagaste y a quién le debés</h2>
+  <div id="gprov"><div class="src">Todavía no cargaste gastos.</div></div>
+</section>
+<section class="card">
+  <div class="step">Por rubro</div>
+  <h2>Estimado contra gastado</h2>
+  <div id="grub"><div class="src">Todavía no cargaste gastos.</div></div>
+</section>
+<section class="card">
+  <div class="step">Historial</div>
+  <h2>Todos tus gastos</h2>
+  <div id="glist"><div class="src">Todavía no cargaste gastos.</div></div>
+</section>
+<section class="card">
+  <div class="step">Tu copia de seguridad</div>
+  <h2>Que no se pierda nada</h2>
+  <div class="src">Todo se guarda solo en este teléfono o computadora. Para tenerlo a salvo aunque cambies de celular o borres el navegador, descargá una copia cada tanto y guardala en Drive o mandátela por WhatsApp.</div>
+  <div class="tools">
+    <button class="btn2" id="bkdown">⬇️ Descargar copia</button>
+    <button class="btn2" id="bkup">⬆️ Restaurar copia</button>
+    <button class="btn2" id="csv" style="grid-column:1/3">📊 Exportar gastos a Excel (CSV)</button>
+  </div>
+  <input type="file" id="bkfile" accept=".json,application/json" class="hide">
+  <div class="save" id="bkmsg"></div>
+</section>
+</div>
+<footer>
+  Valores por m² de fuentes públicas con su fecha. Cada fuente mide distinto (vivienda tipo, social, con o sin IVA): usalos como referencia de tu zona, no para comparar provincias entre sí.
+</footer>
+</div>
+
+<div class="sticky">
+  <div><div class="l">Tu casa cuesta aprox.</div><div class="v" id="stot">$0</div></div>
+  <a href="#res" onclick="tab(1);setTimeout(()=>document.getElementById('res').scrollIntoView(),50)">Ver detalle</a>
+</div>
+
+<script>
+const REG=[
+ {n:"Provincia de Buenos Aires",v:2286170.63,m:"Jul 2026",f:"APYMECO",u:"https://www.iprofesional.com/realestate/463800-cuanto-cuesta-construir-una-casa-de-100-metros-cuadrados-en-2026"},
+ {n:"CABA (promedio de modelos)",v:1584840.25,m:"Jul 2026",f:"Instituto de Estadística y Censos de la Ciudad",u:"https://www.cronista.com/negocios/cuanto-cuesta-construir-una-casa-hoy-y-cuanto-hay-que-ahorrar-por-mes/"},
+ {n:"Córdoba (vivienda social tipo)",v:918928.10,m:"Abr 2026",f:"Dir. Gral. de Estadística y Censos de Córdoba",u:"https://hoydia.com.ar/economia/costo-construccion-cordoba-abril/"},
+ {n:"Mendoza – económica",v:1631281,m:"Nov 2026",f:"Centro de Ingenieros de Mendoza",u:"https://www.elsol.com.ar/?p=2281998"},
+ {n:"Mendoza – calidad media",v:2111994,m:"Nov 2026",f:"Centro de Ingenieros de Mendoza",u:"https://www.elsol.com.ar/?p=2281998"},
+ {n:"Gran Santa Fe",v:1048942.54,m:"Oct 2026",f:"IPEC Santa Fe",u:"https://www.ellitoral.com/economia/costodelaconstruccion-indec-indiceconstruya-materialesdeobra-santafe-metrocuadrado_0_3PYTiJI2yC.html"},
+ {n:"Gran Rosario",v:1037187.41,m:"Oct 2026",f:"IPEC Santa Fe",u:"https://www.ellitoral.com/economia/costodelaconstruccion-indec-indiceconstruya-materialesdeobra-santafe-metrocuadrado_0_3PYTiJI2yC.html"},
+ {n:"Venado Tuerto (Santa Fe)",v:1764030.03,m:"Jun 2026",f:"UTN Facultad Regional Venado Tuerto (incluye IVA)",u:"https://frvt.utn.edu.ar/wp-content/uploads/2026/07/Costo-x-M2-de-vivienda-Mes-Junio-2026-Version-PDF.pdf"},
+ {n:"Neuquén",v:2797534.10,m:"3er trim. 2026",f:"Colegio de Arquitectos de la Provincia del Neuquén",u:"https://diarioneuquino.com.ar/construir-una-casa-de-100-m%C2%B2-en-neuquen-cuesta-casi-280-millones/"}
+];
+const AMB=[["Dormitorio",2,12],["Baño",1,5],["Cocina",1,10],["Living-comedor",1,22],["Lavadero",1,4],["Galería / quincho",0,15],["Cochera cubierta",0,15]];
+const RUB=[["Trabajos preliminares",.024,.0211],["Procedimientos y cumplimientos",.0075,.007],["Movimiento de tierra",.0131,.012],["Cimientos",.0347,.0331],["Estructura resistente",.0015,.0013],["Mampostería de elevación",.1048,.1116],["Capa aisladora",.0115,.0111],["Cubiertas",.1102,.109],["Contrapisos",.025,.0228],["Carpetas",.0113,.0116],["Aberturas",.1322,.1376],["Revoques",.1901,.192],["Revestimientos",.0215,.019],["Solados",.0414,.0426],["Zócalos",.013,.017],["Marmolería",.0016,.0014],["Pinturas",.0569,.0537],["Instalación sanitaria",.0914,.0895],["Instalación de gas",.0645,.0637],["Instalación eléctrica",.0437,.0428]];
+const $=id=>document.getElementById(id);
+const ars=n=>"$"+Math.round(n).toLocaleString("es-AR");
+const big=n=>n>=1e6?"$"+(n/1e6).toLocaleString("es-AR",{maximumFractionDigits:1})+" M":ars(n);
+const st=AMB.map(a=>({n:a[0],q:a[1],m:a[2]}));
+REG.forEach((r,i)=>{const o=document.createElement("option");o.value=i;o.textContent=r.n;$("region").appendChild(o)});
+function drawAmb(){
+  $("ambs").innerHTML="";
+  st.forEach((a,i)=>{
+    const d=document.createElement("div");d.className="amb";
+    d.innerHTML=`<div class="n">${a.n}<small>${(a.q*a.m).toLocaleString("es-AR")} m²</small></div>
+    <div class="stp"><button aria-label="menos" data-i="${i}" data-d="-1">−</button><span>${a.q}</span><button aria-label="más" data-i="${i}" data-d="1">+</button></div>
+    <input type="number" inputmode="decimal" min="0" step="0.5" value="${a.m}" data-m="${i}" aria-label="m² de ${a.n}">`;
+    $("ambs").appendChild(d);
+  });
+}
+$("ambs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=st[b.dataset.i];a.q=Math.max(0,a.q+ +b.dataset.d);drawAmb();calc()});
+$("ambs").addEventListener("input",e=>{const i=e.target.dataset.m;if(i===undefined)return;st[i].m=Math.max(0,parseFloat(e.target.value)||0);e.target.previousElementSibling.previousElementSibling.querySelector("small").textContent=(st[i].q*st[i].m).toLocaleString("es-AR")+" m²";calc()});
+["region","ancho","largo","muros","term"].forEach(id=>$(id).addEventListener("input",calc));
+function calc(){
+  const r=REG[$("region").value];
+  $("srcinfo").innerHTML=`Valor de referencia: <b>${ars(r.v)}/m²</b> · ${r.m}<br>Fuente: <a href="${r.u}" target="_blank" rel="noopener">${r.f}</a>`;
+  const mu=+$("muros").value/100, te=+$("term").value/100;
+  $("murosv").textContent=Math.round(mu*100)+"%"; $("termv").textContent=(te>0?"+":"")+Math.round(te*100)+"%";
+  const sum=st.reduce((s,a)=>s+a.q*a.m,0), m2=sum*(1+mu), vm2=r.v*(1+te), tot=m2*vm2;
+  const ter=(parseFloat($("ancho").value)||0)*(parseFloat($("largo").value)||0);
+  TOT=tot; $("tot").textContent=ars(tot); $("stot").textContent=big(tot);
+  $("m2").textContent=m2.toLocaleString("es-AR",{maximumFractionDigits:1})+" m²";
+  $("vm2").textContent=big(vm2); $("ocu").textContent=ter?Math.round(m2/ter*100)+"%":"–";
+  const col=st[0].q>=3?2:1, mx=Math.max(...RUB.map(x=>x[col]));
+  $("rubs").innerHTML=RUB.map(x=>`<div class="rb"><div class="t"><span>${x[0]}</span><b>${ars(tot*x[col])}</b></div><div class="bar"><i style="width:${x[col]/mx*100}%"></i></div></div>`).join("");
+}
+// ---------- Guardado (no se borra) ----------
+const KEY="costocasa_v1";
+let G=[]; let canSave=true; let lastDel=null;
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
+  if(d.calc){$("region").value=d.calc.region??0;$("ancho").value=d.calc.ancho??10;$("largo").value=d.calc.largo??30;$("muros").value=d.calc.muros??15;$("term").value=d.calc.term??0;
+    if(Array.isArray(d.calc.amb))d.calc.amb.forEach((a,i)=>{if(st[i]){st[i].q=+a.q||0;st[i].m=+a.m||0}})}
+  if(Array.isArray(d.gastos))G=d.gastos}catch(e){canSave=false}}
+function data(){return{v:1,guardado:new Date().toISOString(),calc:{region:$("region").value,ancho:$("ancho").value,largo:$("largo").value,muros:$("muros").value,term:$("term").value,amb:st.map(a=>({q:a.q,m:a.m}))},gastos:G}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data()));const t=new Date();$("gsave").className="save";$("gsave").textContent="Guardado ✓ "+t.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})}
+  catch(e){$("gsave").className="save bad";$("gsave").textContent="Este navegador no deja guardar. Descargá una copia de seguridad para no perder los datos."}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+// ---------- Pestañas ----------
+function tab(n){$("v1").classList.toggle("hide",n!==1);$("v2").classList.toggle("hide",n!==2);$("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2);window.scrollTo(0,0);if(n===2)drawG()}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+// ---------- Gastos ----------
+RUB.forEach(r=>{const o=document.createElement("option");o.textContent=r[0];$("gr").appendChild(o)});
+$("gf").value=new Date().toISOString().slice(0,10);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let TOT=0;
+$("gadd").onclick=()=>{const m=parseFloat($("gm").value);const p=$("gp").value.trim();
+  if(!(m>0)||!p){$("gsave").className="save bad";$("gsave").textContent="Completá al menos proveedor y monto.";return}
+  G.unshift({id:Date.now()+"",f:$("gf").value,p,r:$("gr").value,c:$("gc").value.trim(),m,e:$("ge").value});
+  $("gm").value="";$("gc").value="";save();drawG()};
+function drawG(){
+  const provs=[...new Set(G.map(g=>g.p))];$("provs").innerHTML=provs.map(p=>`<option value="${esc(p)}">`).join("");
+  const gast=G.reduce((s,g)=>s+g.m,0),pend=G.filter(g=>g.e==="Pendiente").reduce((s,g)=>s+g.m,0);
+  $("ggast").textContent=big(gast);$("gpend").textContent=big(pend);
+  $("gvs").innerHTML=TOT?`Estimado de tu casa: <b>${big(TOT)}</b> · llevás gastado el <b>${(gast/TOT*100).toLocaleString("es-AR",{maximumFractionDigits:1})}%</b>`:"";
+  if(!G.length){["gprov","grub","glist"].forEach(id=>$(id).innerHTML='<div class="src">Todavía no cargaste gastos.</div>');return}
+  const P={};G.forEach(g=>{P[g.p]=P[g.p]||{t:0,pa:0};P[g.p].t+=g.m;if(g.e==="Pagado")P[g.p].pa+=g.m});
+  $("gprov").innerHTML=Object.entries(P).sort((a,b)=>b[1].t-a[1].t).map(([p,v])=>`<div class="gl"><div><span class="a">${esc(p)}</span><br><small>Pagado ${ars(v.pa)} · Debés ${ars(v.t-v.pa)}</small></div><b>${ars(v.t)}</b></div>`).join("");
+  const col=st[0].q>=3?2:1;
+  $("grub").innerHTML=RUB.map(r=>{const real=G.filter(g=>g.r===r[0]).reduce((s,g)=>s+g.m,0);if(!real)return"";const est=TOT*r[col];const q=est-real;
+    return`<div class="rb"><div class="t"><span>${r[0]}</span><b>${ars(real)}</b></div><div class="bar"><i style="width:${Math.min(100,est?real/est*100:100)}%;${q<0?"background:#c00000":""}"></i></div><small style="color:var(--mut)">Estimado ${ars(est)} · ${q<0?'<span class="neg">te pasaste '+ars(-q)+'</span>':"te queda "+ars(q)}</small></div>`}).join("")||'<div class="src">Sin gastos por rubro todavía.</div>';
+  $("glist").innerHTML=G.map(g=>`<div class="gl"><div><span class="a">${esc(g.p)}</span><span class="tag ${g.e==="Pagado"?"pa":"pe"}">${g.e}</span><br><small>${esc(g.f||"")} · ${esc(g.r)}${g.c?" · "+esc(g.c):""}</small><br><button class="del" data-t="${g.id}">${g.e==="Pagado"?"Marcar pendiente":"Marcar pagado"}</button> · <button class="del" data-d="${g.id}">Borrar</button></div><b>${ars(g.m)}</b></div>`).join("");
+}
+$("glist").addEventListener("click",e=>{const b=e.target;if(b.dataset.t){const g=G.find(x=>x.id===b.dataset.t);g.e=g.e==="Pagado"?"Pendiente":"Pagado";save();drawG()}
+  if(b.dataset.d){const i=G.findIndex(x=>x.id===b.dataset.d);lastDel={g:G[i],i};G.splice(i,1);save();drawG();
+    $("undo").innerHTML=`<div class="undo">Gasto borrado <button id="und">Deshacer</button></div>`;$("und").onclick=()=>{G.splice(lastDel.i,0,lastDel.g);lastDel=null;$("undo").innerHTML="";save();drawG()}}});
+// ---------- Copia de seguridad ----------
+function dl(name,txt,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const hoy=()=>new Date().toISOString().slice(0,10);
+$("bkdown").onclick=()=>{dl("costo-casa-copia-"+hoy()+".json",JSON.stringify(data(),null,1),"application/json");$("bkmsg").className="save";$("bkmsg").textContent="Copia descargada ✓ Guardala en Drive o mandátela por WhatsApp."};
+$("bkup").onclick=()=>$("bkfile").click();
+$("bkfile").onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||!Array.isArray(d.gastos))throw 0;
+  const ids=new Set(G.map(g=>g.id));const nuevos=d.gastos.filter(g=>!ids.has(g.id));G=G.concat(nuevos);
+  if(d.calc&&!localStorage.getItem(KEY)){localStorage.setItem(KEY,JSON.stringify({calc:d.calc,gastos:G}));load()}
+  save();drawAmb();calc();drawG();$("bkmsg").className="save";$("bkmsg").textContent="Copia restaurada ✓ Se sumaron "+nuevos.length+" gastos (no se pisó nada de lo que ya tenías)."}
+  catch(x){$("bkmsg").className="save bad";$("bkmsg").textContent="Ese archivo no es una copia de esta app."}};rd.readAsText(fl);e.target.value=""};
+$("csv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const rows=[["Fecha","Proveedor","Rubro","Concepto","Monto","Estado"]].concat(G.map(g=>[g.f,g.p,g.r,g.c,g.m,g.e]));
+  dl("gastos-obra-"+hoy()+".csv","\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n"),"text/csv");$("bkmsg").className="save";$("bkmsg").textContent="Planilla descargada ✓ Se abre con Excel."};
+// ---------- Arranque ----------
+load(); drawAmb(); calc(); drawG();
+["region","ancho","largo","muros","term"].forEach(id=>$(id).addEventListener("change",save));
+$("ambs").addEventListener("click",save);$("ambs").addEventListener("change",save);
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
