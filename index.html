@@ -92,6 +92,9 @@ textarea,input[type=text],input[type=date]{width:100%;font-size:16px;padding:12p
   <h2>Tu región</h2>
   <select id="region"></select>
   <div class="src" id="srcinfo"></div>
+  <label for="vpropio">¿Ya tenés un presupuesto por m² de tu zona? (opcional)</label>
+  <input id="vpropio" type="number" inputmode="decimal" min="0" step="1000" placeholder="Ej.: 1500000">
+  <div class="src">Si lo cargás, la calculadora usa tu valor en lugar de la referencia. Sirve si te pasaron un presupuesto o si tu ciudad tiene un valor propio.</div>
 </section>
 
 <section class="card">
@@ -213,7 +216,25 @@ const REG=[
  {n:"Gran Santa Fe",v:1048942.54,m:"Oct 2026",f:"IPEC Santa Fe",u:"https://www.ellitoral.com/economia/costodelaconstruccion-indec-indiceconstruya-materialesdeobra-santafe-metrocuadrado_0_3PYTiJI2yC.html"},
  {n:"Gran Rosario",v:1037187.41,m:"Oct 2026",f:"IPEC Santa Fe",u:"https://www.ellitoral.com/economia/costodelaconstruccion-indec-indiceconstruya-materialesdeobra-santafe-metrocuadrado_0_3PYTiJI2yC.html"},
  {n:"Venado Tuerto (Santa Fe)",v:1764030.03,m:"Jun 2026",f:"UTN Facultad Regional Venado Tuerto (incluye IVA)",u:"https://frvt.utn.edu.ar/wp-content/uploads/2026/07/Costo-x-M2-de-vivienda-Mes-Junio-2026-Version-PDF.pdf"},
- {n:"Neuquén",v:2797534.10,m:"3er trim. 2026",f:"Colegio de Arquitectos de la Provincia del Neuquén",u:"https://diarioneuquino.com.ar/construir-una-casa-de-100-m%C2%B2-en-neuquen-cuesta-casi-280-millones/"}
+ {n:"Neuquén",v:2797534.10,m:"3er trim. 2026",f:"Colegio de Arquitectos de la Provincia del Neuquén",u:"https://diarioneuquino.com.ar/construir-una-casa-de-100-m%C2%B2-en-neuquen-cuesta-casi-280-millones/"},
+ {n:"San Juan",v:1631084,m:"Jul 2026",f:"CIRCOT – Facultad de Ingeniería UNSJ",u:"https://www.tiempodesanjuan.com/economia/construir-un-metro-cuadrado-en-san-juan-supera-los-1-630-000-millones-que-hay-detras-del-fuerte-salto-de-la-mano-de-obra_1783359570"},
+ {n:"Río Negro (Bariloche, valor municipal)",v:1392800.15,m:"2026",f:"Municipalidad de Bariloche – Resolución 1372-I-2026 (índices de la Cámara Argentina de la Construcción)",u:"https://www.bariloche.gov.ar/resoluciones/content/2026/RESOLUCION%20NRO%2000001372-I-2026.pdf"},
+ {n:"Catamarca",a:"San Juan",v:1631084,m:"Jul 2026",f:"CIRCOT – Facultad de Ingeniería UNSJ",u:"https://www.tiempodesanjuan.com/economia/construir-un-metro-cuadrado-en-san-juan-supera-los-1-630-000-millones-que-hay-detras-del-fuerte-salto-de-la-mano-de-obra_1783359570"},
+ {n:"La Rioja",a:"San Juan",v:1631084,m:"Jul 2026",f:"CIRCOT – Facultad de Ingeniería UNSJ",u:"https://www.tiempodesanjuan.com/economia/construir-un-metro-cuadrado-en-san-juan-supera-los-1-630-000-millones-que-hay-detras-del-fuerte-salto-de-la-mano-de-obra_1783359570"},
+ {n:"San Luis",a:"San Juan",v:1631084,m:"Jul 2026",f:"CIRCOT – Facultad de Ingeniería UNSJ",u:"https://www.tiempodesanjuan.com/economia/construir-un-metro-cuadrado-en-san-juan-supera-los-1-630-000-millones-que-hay-detras-del-fuerte-salto-de-la-mano-de-obra_1783359570"},
+ {n:"Tucumán",a:"Córdoba",v:918928.10,m:"Abr 2026",f:"Dir. Gral. de Estadística y Censos de Córdoba",u:"https://hoydia.com.ar/economia/costo-construccion-cordoba-abril/"},
+ {n:"Salta",a:"Córdoba",v:918928.10,m:"Abr 2026",f:"Dir. Gral. de Estadística y Censos de Córdoba",u:"https://hoydia.com.ar/economia/costo-construccion-cordoba-abril/"},
+ {n:"Jujuy",a:"Córdoba",v:918928.10,m:"Abr 2026",f:"Dir. Gral. de Estadística y Censos de Córdoba",u:"https://hoydia.com.ar/economia/costo-construccion-cordoba-abril/"},
+ {n:"Santiago del Estero",a:"Córdoba",v:918928.10,m:"Abr 2026",f:"Dir. Gral. de Estadística y Censos de Córdoba",u:"https://hoydia.com.ar/economia/costo-construccion-cordoba-abril/"},
+ {n:"Chaco",a:"Gran Santa Fe",v:1048942.54,m:"Oct 2026",f:"IPEC Santa Fe",u:"https://www.ellitoral.com/economia/costodelaconstruccion-indec-indiceconstruya-materialesdeobra-santafe-metrocuadrado_0_3PYTiJI2yC.html"},
+ {n:"Corrientes",a:"Gran Santa Fe",v:1048942.54,m:"Oct 2026",f:"IPEC Santa Fe",u:"https://www.ellitoral.com/economia/costodelaconstruccion-indec-indiceconstruya-materialesdeobra-santafe-metrocuadrado_0_3PYTiJI2yC.html"},
+ {n:"Formosa",a:"Gran Santa Fe",v:1048942.54,m:"Oct 2026",f:"IPEC Santa Fe",u:"https://www.ellitoral.com/economia/costodelaconstruccion-indec-indiceconstruya-materialesdeobra-santafe-metrocuadrado_0_3PYTiJI2yC.html"},
+ {n:"Misiones",a:"Gran Santa Fe",v:1048942.54,m:"Oct 2026",f:"IPEC Santa Fe",u:"https://www.ellitoral.com/economia/costodelaconstruccion-indec-indiceconstruya-materialesdeobra-santafe-metrocuadrado_0_3PYTiJI2yC.html"},
+ {n:"Entre Ríos",a:"Gran Santa Fe",v:1048942.54,m:"Oct 2026",f:"IPEC Santa Fe",u:"https://www.ellitoral.com/economia/costodelaconstruccion-indec-indiceconstruya-materialesdeobra-santafe-metrocuadrado_0_3PYTiJI2yC.html"},
+ {n:"La Pampa",a:"Provincia de Buenos Aires",v:2286170.63,m:"Jul 2026",f:"APYMECO",u:"https://www.iprofesional.com/realestate/463800-cuanto-cuesta-construir-una-casa-de-100-metros-cuadrados-en-2026"},
+ {n:"Chubut",a:"Neuquén",s:1,v:2797534.10,m:"3er trim. 2026",f:"Colegio de Arquitectos de la Provincia del Neuquén",u:"https://diarioneuquino.com.ar/construir-una-casa-de-100-m%C2%B2-en-neuquen-cuesta-casi-280-millones/"},
+ {n:"Santa Cruz",a:"Neuquén",s:1,v:2797534.10,m:"3er trim. 2026",f:"Colegio de Arquitectos de la Provincia del Neuquén",u:"https://diarioneuquino.com.ar/construir-una-casa-de-100-m%C2%B2-en-neuquen-cuesta-casi-280-millones/"},
+ {n:"Tierra del Fuego",a:"Neuquén",s:1,v:2797534.10,m:"3er trim. 2026",f:"Colegio de Arquitectos de la Provincia del Neuquén",u:"https://diarioneuquino.com.ar/construir-una-casa-de-100-m%C2%B2-en-neuquen-cuesta-casi-280-millones/"}
 ];
 const AMB=[["Dormitorio",2,12],["Baño",1,5],["Cocina",1,10],["Living-comedor",1,22],["Lavadero",1,4],["Galería / quincho",0,15],["Cochera cubierta",0,15]];
 const RUB=[["Trabajos preliminares",.024,.0211],["Procedimientos y cumplimientos",.0075,.007],["Movimiento de tierra",.0131,.012],["Cimientos",.0347,.0331],["Estructura resistente",.0015,.0013],["Mampostería de elevación",.1048,.1116],["Capa aisladora",.0115,.0111],["Cubiertas",.1102,.109],["Contrapisos",.025,.0228],["Carpetas",.0113,.0116],["Aberturas",.1322,.1376],["Revoques",.1901,.192],["Revestimientos",.0215,.019],["Solados",.0414,.0426],["Zócalos",.013,.017],["Marmolería",.0016,.0014],["Pinturas",.0569,.0537],["Instalación sanitaria",.0914,.0895],["Instalación de gas",.0645,.0637],["Instalación eléctrica",.0437,.0428]];
@@ -221,7 +242,9 @@ const $=id=>document.getElementById(id);
 const ars=n=>"$"+Math.round(n).toLocaleString("es-AR");
 const big=n=>n>=1e6?"$"+(n/1e6).toLocaleString("es-AR",{maximumFractionDigits:1})+" M":ars(n);
 const st=AMB.map(a=>({n:a[0],q:a[1],m:a[2]}));
-REG.forEach((r,i)=>{const o=document.createElement("option");o.value=i;o.textContent=r.n;$("region").appendChild(o)});
+[["Con valor propio de la zona",r=>!r.a],["Sin valor publicado: usa la referencia más cercana",r=>r.a]].forEach(([lab,f])=>{const g=document.createElement("optgroup");g.label=lab;
+  REG.map((r,i)=>({r,i})).filter(x=>f(x.r)).sort((x,y)=>x.r.n.localeCompare(y.r.n,"es")).forEach(({r,i})=>{const o=document.createElement("option");o.value=i;o.textContent=r.a?r.n+" (referencia: "+r.a+")":r.n;g.appendChild(o)});
+  $("region").appendChild(g)});
 function drawAmb(){
   $("ambs").innerHTML="";
   st.forEach((a,i)=>{
@@ -234,13 +257,15 @@ function drawAmb(){
 }
 $("ambs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=st[b.dataset.i];a.q=Math.max(0,a.q+ +b.dataset.d);drawAmb();calc()});
 $("ambs").addEventListener("input",e=>{const i=e.target.dataset.m;if(i===undefined)return;st[i].m=Math.max(0,parseFloat(e.target.value)||0);e.target.previousElementSibling.previousElementSibling.querySelector("small").textContent=(st[i].q*st[i].m).toLocaleString("es-AR")+" m²";calc()});
-["region","ancho","largo","muros","term"].forEach(id=>$(id).addEventListener("input",calc));
+["region","vpropio","ancho","largo","muros","term"].forEach(id=>$(id).addEventListener("input",calc));
 function calc(){
-  const r=REG[$("region").value];
-  $("srcinfo").innerHTML=`Valor de referencia: <b>${ars(r.v)}/m²</b> · ${r.m}<br>Fuente: <a href="${r.u}" target="_blank" rel="noopener">${r.f}</a>`;
+  const r=REG[$("region").value]||REG[0], vp=parseFloat($("vpropio").value)||0, base=vp>0?vp:r.v;
+  $("srcinfo").innerHTML=(vp>0?`Usando <b>tu valor: ${ars(vp)}/m²</b><br>Referencia de la zona, para comparar: ${ars(r.v)}/m² · ${r.m}`:`Valor de referencia: <b>${ars(r.v)}/m²</b> · ${r.m}`)+`<br>Fuente: <a href="${r.u}" target="_blank" rel="noopener">${r.f}</a>`
+    +(r.a?`<br>⚠️ ${r.n} no tiene un valor publicado. Usamos el de <b>${r.a}</b>, la referencia más cercana. Si tenés un presupuesto local, cargalo abajo.`:"")
+    +(r.s?`<br>En el sur, el flete y el clima suelen encarecer la obra: tomalo como piso, no como techo.`:"");
   const mu=+$("muros").value/100, te=+$("term").value/100;
   $("murosv").textContent=Math.round(mu*100)+"%"; $("termv").textContent=(te>0?"+":"")+Math.round(te*100)+"%";
-  const sum=st.reduce((s,a)=>s+a.q*a.m,0), m2=sum*(1+mu), vm2=r.v*(1+te), tot=m2*vm2;
+  const sum=st.reduce((s,a)=>s+a.q*a.m,0), m2=sum*(1+mu), vm2=base*(1+te), tot=m2*vm2;
   const ter=(parseFloat($("ancho").value)||0)*(parseFloat($("largo").value)||0);
   TOT=tot; $("tot").textContent=ars(tot); $("stot").textContent=big(tot);
   $("m2").textContent=m2.toLocaleString("es-AR",{maximumFractionDigits:1})+" m²";
@@ -252,10 +277,10 @@ function calc(){
 const KEY="costocasa_v1";
 let G=[]; let canSave=true; let lastDel=null;
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
-  if(d.calc){$("region").value=d.calc.region??0;$("ancho").value=d.calc.ancho??10;$("largo").value=d.calc.largo??30;$("muros").value=d.calc.muros??15;$("term").value=d.calc.term??0;
+  if(d.calc){$("region").value=d.calc.region??0;$("ancho").value=d.calc.ancho??10;$("largo").value=d.calc.largo??30;$("muros").value=d.calc.muros??15;$("term").value=d.calc.term??0;$("vpropio").value=d.calc.vpropio??"";
     if(Array.isArray(d.calc.amb))d.calc.amb.forEach((a,i)=>{if(st[i]){st[i].q=+a.q||0;st[i].m=+a.m||0}})}
   if(Array.isArray(d.gastos))G=d.gastos}catch(e){canSave=false}}
-function data(){return{v:1,guardado:new Date().toISOString(),calc:{region:$("region").value,ancho:$("ancho").value,largo:$("largo").value,muros:$("muros").value,term:$("term").value,amb:st.map(a=>({q:a.q,m:a.m}))},gastos:G}}
+function data(){return{v:1,guardado:new Date().toISOString(),calc:{region:$("region").value,ancho:$("ancho").value,largo:$("largo").value,muros:$("muros").value,term:$("term").value,vpropio:$("vpropio").value,amb:st.map(a=>({q:a.q,m:a.m}))},gastos:G}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data()));const t=new Date();$("gsave").className="save";$("gsave").textContent="Guardado ✓ "+t.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})}
   catch(e){$("gsave").className="save bad";$("gsave").textContent="Este navegador no deja guardar. Descargá una copia de seguridad para no perder los datos."}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
